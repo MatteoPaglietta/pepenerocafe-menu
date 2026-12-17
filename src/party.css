@@ -1,16 +1,35 @@
-/* Tema festa 20 anni (attivo solo con .party-theme sul container) */
-@import url('https://fonts.googleapis.com/css2?family=Dela+Gothic+One&display=swap&text=0123456789hmsYEARSOFPTNCDI.%E2%9C%B6%20');
+/* Tema Purple Christmas (attivo solo con .party-theme sul container) */
+@import url('https://fonts.googleapis.com/css2?family=Krona+One&display=swap&text=%20.0123456789DHLMINOSVEW%E2%9C%B6');
 
 .party-theme {
-    --party-violet: #4a17b5;
-    --party-violet-dark: #2a0a73;
-    --party-pink: #f4c4ee;
+    --party-bg: #1a0422;
+    --party-bg-soft: #2a0636;
+    --party-pink: #f7a3e2;
+    --party-text: #f3eaf6;
+    --party-muted: #bfa6c9;
+    background:
+        radial-gradient(120% 60% at 50% 0%, #2c0739 0%, rgba(26, 4, 34, 0) 70%),
+        var(--party-bg);
+    color: var(--party-text);
 }
 
-/* Header viola */
+/* Evita il bianco nel rimbalzo dello scroll su iOS */
+body:has(.party-theme) {
+    background-color: #1a0422;
+}
+
+/* Header quasi nero-melanzana, come le ombre del velluto */
 .party-theme .main-header {
-    background-color: var(--party-violet);
-    box-shadow: 0 4px 14px rgba(20, 0, 60, 0.5);
+    background-color: rgba(18, 2, 24, 0.94);
+    box-shadow: 0 1px 0 rgba(247, 163, 226, 0.18), 0 6px 18px rgba(0, 0, 0, 0.45);
+}
+
+@supports (backdrop-filter: blur(8px)) {
+    .party-theme .main-header {
+        background-color: rgba(18, 2, 24, 0.82);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+    }
 }
 
 .party-theme .logo-svg g {
@@ -18,11 +37,11 @@
 }
 
 .party-theme .mia-icona-social svg {
-    stroke: var(--party-pink);
+    stroke: #fff;
 }
 
 .party-theme .category-button {
-    color: #fff;
+    color: var(--party-muted);
 }
 
 .party-theme .category-button:hover,
@@ -34,7 +53,7 @@
 .party-icon {
     display: inline-block;
     flex: none;
-    background-color: var(--party-pink);
+    background-color: currentColor;
     -webkit-mask-size: contain;
     mask-size: contain;
     -webkit-mask-repeat: no-repeat;
@@ -43,9 +62,18 @@
     mask-position: center;
 }
 
-/* Card prodotti con la texture viola del poster al posto del grigio */
+/* Menu su fondo scuro */
+.party-theme .section-title {
+    color: #fff;
+}
+
+.party-theme .section-subtitle {
+    color: var(--party-muted);
+}
+
 .party-theme .menu-item-card {
-    background: #2e0b78 url('./assets/party/card-texture.webp') center / cover;
+    background: var(--party-bg-soft) url('./assets/party/card-texture.webp') center / cover;
+    box-shadow: inset 0 0 0 1px rgba(247, 163, 226, 0.12);
 }
 
 .party-theme .menu-item-card:nth-child(3n+2) {
@@ -56,38 +84,46 @@
     background-position: right bottom;
 }
 
+.party-theme .item-price {
+    color: var(--party-pink);
+}
+
 .party-theme .item-ingredients {
-    color: #d9cdf0;
+    color: #d8c6df;
+}
+
+.party-theme .skeleton-loader {
+    background: linear-gradient(90deg, #2a0a35 25%, #3a1247 50%, #2a0a35 75%, #2a0a35 100%);
+    background-size: 200% 100%;
 }
 
 .party-theme .main-footer {
-    background: #2e0b78 url('./assets/party/card-texture.webp') center / cover;
+    background: #12021a;
+    border-top: 1px solid rgba(247, 163, 226, 0.18);
 }
 
 .party-theme .footer-section h3,
 .party-theme .footer-bottom {
-    border-color: rgba(244, 196, 238, 0.4);
+    border-color: rgba(247, 163, 226, 0.3);
 }
 
 body:has(.party-theme) .scroll-to-top {
-    background-color: #4a17b5;
-    color: #fff;
+    background-color: var(--party-pink, #f7a3e2);
+    color: #1a0422;
 }
 
-/* Hero poster: sfondo viola solo qui, poi sfuma nel bianco del menu */
+/* Hero: locandina verticale su mobile, orizzontale a tutta larghezza da tablet in su */
 .party-hero {
     position: relative;
-    overflow: hidden;
     text-align: center;
-    margin-bottom: 10px;
-    background-color: #380e81;
+    margin-bottom: 6px;
     color: #fff;
 }
 
 .party-poster {
     position: relative;
-    max-width: 600px;
-    margin: 0 auto;
+    container-type: inline-size;
+    width: 100%;
 }
 
 .party-poster img {
@@ -96,53 +132,71 @@ body:has(.party-theme) .scroll-to-top {
     height: auto;
 }
 
-.party-ticker,
-.party-fade {
-    position: relative;
-}
-
-.party-countdown,
-.party-ticker {
-    font-family: "Dela Gothic One", "Arial Black", sans-serif;
-}
-
-/* Sotto "START 00:30", in fondo al poster */
+/* Conto alla rovescia come testo della locandina, senza caselle */
 .party-countdown {
     position: absolute;
     left: 50%;
-    top: 90%;
+    top: 68.6%;
     transform: translate(-50%, -50%);
     display: flex;
-    gap: 8px;
-    font-size: clamp(15px, 4.6vw, 24px);
+    align-items: baseline;
+    gap: 3.4cqw;
+    font-family: "Krona One", "Arial Black", sans-serif;
+    font-size: 6.4cqw;
+    line-height: 1;
     font-variant-numeric: tabular-nums;
-}
-
-.party-countdown span {
-    min-width: 46px;
-    padding: 6px 9px;
-    border-radius: 8px;
-    background: rgba(42, 10, 115, 0.7);
-    border: 1px solid rgba(255, 255, 255, 0.3);
-}
-
-.party-ticker {
-    overflow: hidden;
     white-space: nowrap;
-    padding: 8px 0;
-    background: var(--party-pink);
-    color: var(--party-violet);
-    font-size: 14px;
+    text-shadow: 0 2px 12px rgba(10, 0, 15, 0.7);
 }
 
-.party-ticker div {
-    display: inline-block;
-    animation: partyTicker 22s linear infinite;
+.party-countdown small {
+    margin-left: 0.6cqw;
+    font-size: 0.5em;
+    color: var(--party-pink);
 }
 
-@keyframes partyTicker {
-    to {
-        transform: translateX(-50%);
+.party-countdown.party-live {
+    color: var(--party-pink);
+}
+
+/* Locandina orizzontale: a destra di "FREE ENTRY FROM 22:00", sul velluto libero */
+@media (min-width: 481px) {
+    .party-countdown {
+        left: 49.2%;
+        top: 70.4%;
+        transform: translateY(-50%);
+        gap: 1.4cqw;
+        font-size: 2.3cqw;
+    }
+
+    .party-countdown small {
+        margin-left: 0.25cqw;
+    }
+}
+
+/* Bordo di pelliccia bianca, come il mantello della locandina */
+.party-fur {
+    position: relative;
+    z-index: 1;
+    height: 46px;
+    margin-top: -14px;
+    background: url('./assets/party/fur-trim.webp') left top / auto 100% repeat-x;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 45%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 45%);
+    pointer-events: none;
+}
+
+@media (min-width: 768px) {
+    .party-fur {
+        height: 80px;
+        margin-top: -26px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .party-fur {
+        height: 100px;
+        margin-top: -32px;
     }
 }
 
@@ -150,25 +204,27 @@ body:has(.party-theme) .scroll-to-top {
     display: flex;
     align-items: center;
     justify-content: center;
-    height: 90px;
-    background: linear-gradient(to bottom, rgba(255, 255, 255, 0), #ffffff);
+    padding: 14px 0 8px;
 }
 
 .party-scroll-hint {
     display: flex;
     align-items: center;
     gap: 6px;
-    padding: 10px 18px;
-    border: none;
+    padding: 9px 18px;
+    border: 1px solid rgba(247, 163, 226, 0.6);
     border-radius: 999px;
-    background: var(--party-pink);
-    color: var(--party-violet);
+    background: transparent;
+    color: var(--party-pink);
     font-family: "Urbanist", sans-serif;
     font-size: 15px;
-    font-weight: 800;
+    font-weight: 700;
     white-space: nowrap;
     cursor: pointer;
-    box-shadow: 0 6px 20px rgba(20, 0, 60, 0.35);
+}
+
+.party-scroll-hint:hover {
+    background: rgba(247, 163, 226, 0.12);
 }
 
 .party-scroll-hint svg {
@@ -186,8 +242,7 @@ body:has(.party-theme) .scroll-to-top {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .party-scroll-hint svg,
-    .party-ticker div {
+    .party-scroll-hint svg {
         animation: none;
     }
 }

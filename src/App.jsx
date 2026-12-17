@@ -149,7 +149,7 @@ function App() {
           </header>
 
           <main className="menu-content">
-            {partyActive && <PartyHero currentLang={currentLang} />}
+            {partyActive && <PartyHero currentLang={currentLang} peekKey={activeCategoryKey} />}
             <Section
               key={activeCategoryKey}
               title={localizedTitle}
